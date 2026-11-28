@@ -1,0 +1,8 @@
+from django.urls import path
+from . import views #importo las vistas 
+
+
+urlpatterns = {
+    path("",views.autenticacion,name="autenticacion")
+    
+}
