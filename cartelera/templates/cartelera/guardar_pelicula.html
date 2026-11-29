@@ -1,0 +1,57 @@
+{% extends "cartelera/base.html" %}
+
+{% block titulo %}Guardar película{% endblock %}
+
+{% block estilos %}
+<style>
+    .tarjeta {
+        max-width: 520px; margin: 0 auto; background: #141414; border: 1px solid #2a2a2a;
+        border-top: 4px solid #c8102e; border-radius: 10px; padding: 28px;
+    }
+    label { display: block; font-weight: 600; margin: 16px 0 6px; }
+    .ayuda { font-weight: 400; color: #888; font-size: 13px; }
+    input[type="text"], input[type="file"] {
+        width: 100%; padding: 11px; background: #0a0a0a; border: 1px solid #333;
+        border-radius: 6px; color: #fff; font-size: 15px;
+    }
+    input:focus { outline: 2px solid #c8102e; border-color: #c8102e; }
+    input[type="file"]::file-selector-button {
+        background: #c8102e; color: #fff; border: none; padding: 6px 12px;
+        border-radius: 4px; margin-right: 10px; cursor: pointer;
+    }
+    button {
+        width: 100%; margin-top: 24px; padding: 13px; background: #c8102e; color: #fff;
+        border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #a00d25; }
+    .error {
+        background: #2a0a0f; border: 1px solid #c8102e; color: #ff8a9a;
+        padding: 10px 12px; border-radius: 6px; margin-bottom: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta">
+    <h1>Guardar película</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="titulo">Título</label>
+        <input type="text" id="titulo" name="titulo" value="{{ titulo|default:'' }}" required>
+
+        <label for="imagen">Imagen <span class="ayuda">(póster de la película)</span></label>
+        <input type="file" id="imagen" name="imagen" accept="image/*" required>
+
+        <label for="video">Video <span class="ayuda">(opcional, tráiler)</span></label>
+        <input type="file" id="video" name="video" accept="video/*">
+
+        <button type="submit">Guardar película</button>
+    </form>
+</div>
+{% endblock %}
