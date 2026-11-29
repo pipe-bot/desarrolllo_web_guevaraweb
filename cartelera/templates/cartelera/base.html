@@ -16,9 +16,14 @@
         .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
         .marca img { width: 48px; height: 48px; object-fit: contain; }
         .marca span { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 1px; }
-        nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         nav a { color: #ddd; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600; }
         nav a:hover, nav a:focus-visible { background: #c8102e; color: #fff; outline: none; }
+        .boton-salir {
+            background: none; border: 2px solid #c8102e; color: #fff;
+            padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;
+        }
+        .boton-salir:hover { background: #c8102e; }
         main { max-width: 1100px; margin: 0 auto; padding: 32px 16px; }
         h1 { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: #fff; margin-bottom: 20px; }
     </style>
@@ -27,13 +32,22 @@
 <body>
     <header>
         <a class="marca" href="{% url 'ver_peliculas' %}">
-            <img src="{% static 'cartelera/cine.png' %}" alt="Logo de la cartelera">
+            <img src="{% static 'img/cine.png' %}" alt="Logo de la cartelera">
             <span>Cartelera Web</span>
         </a>
         <nav>
             <a href="{% url 'ver_peliculas' %}">Ver películas</a>
             {% if perms.cartelera.add_pelicula %}
                 <a href="{% url 'guardar_pelicula' %}">Guardar película</a>
+            {% endif %}
+            {% if user.is_authenticated %}
+                <a href="{% url 'bienvenida' %}">Mi panel</a>
+                <form method="post" action="{% url 'cerrar_sesion' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="boton-salir">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'autenticacion' %}">Iniciar sesión</a>
             {% endif %}
         </nav>
     </header>
