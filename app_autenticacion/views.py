@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 
 # Create your views here.
 
@@ -32,6 +32,7 @@ def bienvenida(request):
 
 
 @login_required
+@permission_required("auth.view_user", raise_exception=True)
 def panel_administrador(request):
     return render(request, "app_autenticacion/bienvenida.html", {"rol": "Administrador"})
 
