@@ -67,7 +67,7 @@
 
     <main>
         <h1>¡Hola, <span>{{ user.username }}</span>!</h1>
-        <p class="texto">Iniciaste sesión correctamente. Bienvenido a tu panel.</p>
+                <p class="texto">Iniciaste sesión correctamente. Bienvenido a tu panel{% if rol %} de <strong>{{ rol }}</strong>{% endif %}.</p>
 
         <section class="tarjeta">
             <h2>Tus datos</h2>

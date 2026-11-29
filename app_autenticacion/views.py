@@ -1,8 +1,9 @@
-from django.shortcuts import render,redirect
-from django.contrib.auth import authenticate, login,logout
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+
 
 def autenticacion(request):
     if request.method == "POST":
@@ -11,14 +12,39 @@ def autenticacion(request):
         user = authenticate(request, username=usuario, password=clave)
         if user is not None:
             login(request, user)
+            # según el grupo del usuario, lo mando a su página
+            if user.groups.filter(name="Administrador").exists():
+                return redirect("panel_administrador")
+            if user.groups.filter(name="Vendedor").exists():
+                return redirect("panel_vendedor")
+            if user.groups.filter(name="Cliente").exists():
+                return redirect("panel_cliente")
             return redirect("bienvenida")
-        return render(request, "app_autenticacion/autenticacion.html", {"error": "Usuario o contraseña incorrectos"})
+        return render(request, "app_autenticacion/autenticacion.html",
+                      {"error": "Usuario o contraseña incorrectos", "username": usuario})
     return render(request, "app_autenticacion/autenticacion.html")
 
-@login_required 
+
+@login_required
 # me sirve como guardian en la bienvenida este decorador
 def bienvenida(request):
     return render(request, "app_autenticacion/bienvenida.html")
+
+
+@login_required
+def panel_administrador(request):
+    return render(request, "app_autenticacion/bienvenida.html", {"rol": "Administrador"})
+
+
+@login_required
+def panel_vendedor(request):
+    return render(request, "app_autenticacion/bienvenida.html", {"rol": "Vendedor"})
+
+
+@login_required
+def panel_cliente(request):
+    return render(request, "app_autenticacion/bienvenida.html", {"rol": "Cliente"})
+
 
 def cerrar_sesion(request):
     logout(request)
