@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login,logout
 from django.contrib.auth.decorators import login_required
+
 # Create your views here.
 
 def autenticacion(request):
@@ -19,3 +20,6 @@ def autenticacion(request):
 def bienvenida(request):
     return render(request, "app_autenticacion/bienvenida.html")
 
+def cerrar_sesion(request):
+    logout(request)
+    return redirect("autenticacion")

@@ -39,12 +39,30 @@
         .dato { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #222; font-size: 15px; }
         .dato:last-child { border-bottom: none; }
         .dato span:first-child { color: #9a9a9a; }
+                .lado-derecho { display: flex; align-items: center; gap: 16px; }
+        .boton-salir {
+            background: transparent;
+            color: #e01e37;
+            border: 2px solid #e01e37;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .boton-salir:hover { background: #e01e37; color: #fff; }
     </style>
 </head>
 <body>
+    
     <header class="barra">
         <div class="marca">Guevara<span>Web</span></div>
-        <div class="usuario">Sesión: <strong>{{ user.username }}</strong></div>
+        <div class="lado-derecho">
+            <div class="usuario">Sesión: <strong>{{ user.username }}</strong></div>
+            <form method="post" action="{% url 'cerrar_sesion' %}">
+                {% csrf_token %}
+                <button type="submit" class="boton-salir">Cerrar sesión</button>
+            </form>
+        </div>
     </header>
 
     <main>
