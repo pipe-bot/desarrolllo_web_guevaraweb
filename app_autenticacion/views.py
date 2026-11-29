@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.contrib.auth import authenticate, login
-
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 
 def autenticacion(request):
@@ -14,6 +14,8 @@ def autenticacion(request):
         return render(request, "app_autenticacion/autenticacion.html", {"error": "Usuario o contraseña incorrectos"})
     return render(request, "app_autenticacion/autenticacion.html")
 
-
+@login_required 
+# me sirve como guardian en la bienvenida este decorador
 def bienvenida(request):
     return render(request, "app_autenticacion/bienvenida.html")
+
