@@ -1,8 +1,10 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required, permission_required
+from django.views.decorators.cache import never_cache
 from .models import Pelicula
 
 
+@never_cache
 @login_required
 @permission_required("cartelera.add_pelicula", raise_exception=True)
 def guardar_pelicula(request):
@@ -18,6 +20,7 @@ def guardar_pelicula(request):
     return render(request, "cartelera/guardar_pelicula.html")
 
 
+@never_cache
 def ver_peliculas(request):
     peliculas = Pelicula.objects.all()
     return render(request, "cartelera/ver_peliculas.html", {"peliculas": peliculas})
