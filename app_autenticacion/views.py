@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, permission_required
+from django.views.decorators.cache import never_cache
 
 # Create your views here.
 
@@ -25,23 +26,27 @@ def autenticacion(request):
     return render(request, "app_autenticacion/autenticacion.html")
 
 
+@never_cache
 @login_required
 # me sirve como guardian en la bienvenida este decorador
 def bienvenida(request):
     return render(request, "app_autenticacion/bienvenida.html")
 
 
+@never_cache
 @login_required
 @permission_required("auth.view_user", raise_exception=True)
 def panel_administrador(request):
     return render(request, "app_autenticacion/bienvenida.html", {"rol": "Administrador"})
 
 
+@never_cache
 @login_required
 def panel_vendedor(request):
     return render(request, "app_autenticacion/bienvenida.html", {"rol": "Vendedor"})
 
 
+@never_cache
 @login_required
 def panel_cliente(request):
     return render(request, "app_autenticacion/bienvenida.html", {"rol": "Cliente"})
