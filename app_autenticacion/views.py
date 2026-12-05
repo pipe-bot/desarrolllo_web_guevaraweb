@@ -3,7 +3,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, permission_required
 from django.views.decorators.cache import never_cache
 
-# Create your views here.
+from .roles import panel_segun_grupos
 
 
 def autenticacion(request):
@@ -13,14 +13,9 @@ def autenticacion(request):
         user = authenticate(request, username=usuario, password=clave)
         if user is not None:
             login(request, user)
-            # según el grupo del usuario, lo mando a su página
-            if user.groups.filter(name="Administrador").exists():
-                return redirect("panel_administrador")
-            if user.groups.filter(name="Vendedor").exists():
-                return redirect("panel_vendedor")
-            if user.groups.filter(name="Cliente").exists():
-                return redirect("panel_cliente")
-            return redirect("bienvenida")
+
+            grupos = list(user.groups.values_list("name", flat=True))
+            return redirect(panel_segun_grupos(grupos))
         return render(request, "app_autenticacion/autenticacion.html",
                       {"error": "Usuario o contraseña incorrectos", "username": usuario})
     return render(request, "app_autenticacion/autenticacion.html")
@@ -28,7 +23,7 @@ def autenticacion(request):
 
 @never_cache
 @login_required
-# me sirve como guardian en la bienvenida este decorador
+
 def bienvenida(request):
     return render(request, "app_autenticacion/bienvenida.html")
 
